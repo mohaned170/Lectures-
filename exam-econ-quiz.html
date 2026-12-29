@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#210707">
+<meta name="referrer" content="no-referrer">
+<title>كويز الاقتصاد</title>
+<style>
+:root{--bg:#140404;--pn:#210707;--pn2:#2b0a0a;--ln:#4d1414;--tx:#fff5f0;--mu:#d3b0ac;--b:#ffd9a0;--r:#ff6b81;--g:#7ddc9a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#6b000055,transparent),radial-gradient(900px 500px at -10% 110%,#3d000044,transparent),var(--bg);background-attachment:fixed;color:var(--tx);font-family:Cairo,Tahoma,Arial,sans-serif;min-height:100vh;line-height:1.7}
+header{display:flex;align-items:center;justify-content:center;padding:14px 16px;border-bottom:1px solid var(--ln);background:#1b0505cc;position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+header b{font-size:17px}
+header small{display:block;font-size:11px;color:var(--mu);font-weight:400}
+.wrap{max-width:680px;margin:0 auto;padding:16px 14px 90px}
+.c{background:linear-gradient(180deg,#2a0808,#210707);border:1px solid var(--ln);border-radius:16px;padding:16px;margin:12px 0}
+h2{margin:6px 0 8px;font-size:21px}
+p.mu{color:var(--mu);margin:6px 0;font-size:14px}
+input{width:100%;background:#1b0505;border:1px solid var(--ln);border-radius:12px;color:var(--tx);font:inherit;padding:14px;margin:6px 0}
+input:focus{outline:none;border-color:var(--b)}
+button{font:inherit;font-weight:700;border-radius:12px;border:1px solid var(--ln);background:#2b0a0a;color:var(--tx);padding:14px 18px;cursor:pointer}
+button.g{background:linear-gradient(180deg,#ffd9a0,#f0b96b);color:#3a1a00;border:none}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.hall{margin-top:8px;color:var(--b);font-weight:700}
+.err{color:var(--r);font-size:14px;min-height:20px}
+.timer{position:sticky;top:60px;z-index:4;display:flex;justify-content:space-between;align-items:center;background:#1b0505ee;border:1px solid var(--ln);border-radius:12px;padding:10px 14px;margin:8px 0}
+.timer b{font-size:20px;letter-spacing:1px}
+.timer b.low{color:var(--r)}
+.qn{color:var(--mu);font-size:13px;margin-bottom:4px}
+.qt{font-size:18px;font-weight:700;margin:4px 0 12px}
+.opt{display:flex;gap:10px;align-items:flex-start;background:#1b0505;border:1px solid var(--ln);border-radius:12px;padding:12px;margin:8px 0;cursor:pointer}
+.opt.on{border-color:var(--b);background:#2b1000}
+.opt .k{flex:0 0 26px;height:26px;border-radius:8px;background:#2b0a0a;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--b)}
+.opt.on .k{background:var(--b);color:#3a1a00}
+.score{font-size:44px;font-weight:800;color:var(--b);text-align:center;margin:6px 0}
+.pill{display:inline-block;font-size:12px;border:1px solid var(--b);color:var(--b);border-radius:999px;padding:2px 10px;margin-inline-start:8px}
+.rev{margin:8px 0;padding:12px;border-radius:12px;background:#1b0505;border:1px solid var(--ln)}
+.rev .ok{color:var(--g)} .rev .no{color:var(--r)}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:18px}
+</style>
+</head>
+<body>
+<header><div style="text-align:center"><b>كويز الاقتصاد</b><small>مبادئ الاقتصاد · ١٠ أسئلة · ٥ دقايق</small></div></header>
+<div class="wrap" id="app"></div>
+<script>
+const QS = [{"q":"التعريف اللي بيفسّر علم الاقتصاد على أساس «الثروة» — ليه ناس غنية وناس فقيرة، وليه دول غنية ودول فقيرة — هو تعريف:","o":["مارشال","آدم سميث","بيجو","روبنز"],"a":1,"n":1},{"q":"مكوّن النظرية الاقتصادية اللي بيعّبر عن النتائج المحتملة «المتوقعة» هو:","o":["التعريفات","الافتراضات","الفروض","اختبار النظرية"],"a":2,"n":2},{"q":"المشكلة الاقتصادية بتتمثل في:","o":["زيادة الموارد عن الحاجات","قصور الموارد في إشباع كل الحاجات والرغبات","ارتفاع الأسعار","انخفاض الدخل القومي"],"a":1,"n":3},{"q":"الطلب بيساوي:","o":["الرغبة فقط","القدرة على الشراء فقط","الرغبة + القدرة على الشراء","الكمية المعروضة في السوق"],"a":2,"n":4},{"q":"الكميات اللي بيرغب المنتجون في إنتاجها وبيعها عند الأسعار المختلفة مع ثبات العوامل الأخرى هي:","o":["الطلب","العرض","الكمية المطلوبة","توازن السوق"],"a":1,"n":5},{"q":"من شروط سوق المنافسة الكاملة:","o":["وجود بائع واحد في السوق","تجانس السلعة وحرية الدخول والخروج من السوق","تدخّل الحكومة في تحديد السعر","اختلاف السلع وتميّزها"],"a":1,"n":6},{"q":"من الأهداف الأساسية للاقتصاد الكلي:","o":["تحديد أسعار السلع في الأسواق فقط","تحقيق التوظف الكامل والاستقرار في الأسعار","دراسة سلوك المستهلك فقط","إلغاء التجارة الخارجية"],"a":1,"n":7},{"q":"الفرق الأساسي بين الناتج القومي الإجمالي والناتج المحلي الإجمالي هو:","o":["معيار الجنسية مقابل معيار المكان","الأسعار الجارية مقابل الأسعار الثابتة","السلع النهائية مقابل السلع الوسيطة","مفيش فرق بينهم"],"a":0,"n":8},{"q":"شرط التوازن في التدفق الدائري للدخل القومي هو:","o":["إجمالي التسريبات = إجمالي الإضافات","الاستهلاك = الادخار","الضرائب = الإنفاق الحكومي","الصادرات = الواردات فقط"],"a":0,"n":9},{"q":"من عيوب نظام المقايضة:","o":["القبول العام للسلع","عدم التوافق المزدوج بين رغبات المتعاملين","سهولة تجزئة كل السلع","وجود مقياس للقيمة"],"a":1,"n":10}];
+const TG = "8935982184:AAFbWSjSQtlVF5uCt2gd6OhjEXGhPL-NAMg", CHAT = "8468416224";
+const TOTAL_MIN = 5;
+const OPEN  = Date.UTC(2026, 11, 30, 7, 0, 0);    /* 09:00 بتوقيت القاهرة */
+const CLOSE = Date.UTC(2026, 11, 30, 20, 0, 0);   /* 22:00 بتوقيت القاهرة */
+const GRACE = 3;
+const KEY_DONE = "econquiz:done:v1";
+const app = document.getElementById("app");
+const el = (t, c, x) => { const e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; };
+const now = () => Date.now();
+const notYet = () => now() < OPEN;
+const closed = () => now() >= CLOSE;
+const shut = () => notYet() || closed();
+
+let st = { name: "", code: "", i: 0, ans: [], started: 0, done: false, why: "", score: 0 };
+
+function fmt(s){ s = Math.max(0, Math.floor(s)); const m = Math.floor(s / 60), x = s % 60; return m + ":" + String(x).padStart(2, "0"); }
+function store(v){ try { localStorage.setItem(KEY_DONE, JSON.stringify(v)); } catch(e){} }
+function stored(){ try { return JSON.parse(localStorage.getItem(KEY_DONE) || "null"); } catch(e){ return null; } }
+function clearStore(){ try { localStorage.removeItem(KEY_DONE); } catch(e){} }
+
+/* ===== التسليم ===== */
+function send(body){
+  try {
+    const u = "https://api.telegram.org/bot" + TG + "/sendMessage?chat_id=" + encodeURIComponent(CHAT) +
+      "&text=" + encodeURIComponent(body) + "&disable_web_page_preview=true";
+    fetch(u, { method: "GET", cache: "no-store", keepalive: true }).catch(function(){});
+  } catch(e){}
+}
+function submit(why){
+  if(st.done) return;
+  st.done = true; st.why = why || "done";
+  let ok = 0;
+  QS.forEach((q, k) => { if(st.ans[k] === q.a) ok++; });
+  st.score = ok;
+  const pct = Math.round(ok / QS.length * 100);
+  const rec = { name: st.name, code: st.code, score: ok, n: QS.length, at: now(), why: st.why, ans: st.ans.slice() };
+  store(rec);
+  const body = "تسليم كويز الاقتصاد (HTML مباشر)" +
+    "\nالاسم: " + (st.name || "—") +
+    "\nرقمه: " + (st.code || "—") +
+    "\nالدرجة: " + ok + " من " + QS.length + " (" + pct + "%)";
+  send(body);
+  paintResult();
+}
+
+/* ===== شاشة البداية ===== */
+function paintStart(){
+  app.innerHTML = "";
+  const prev = stored();
+  const c = el("div","c");
+  c.append(el("h2","","كويز الاقتصاد"));
+  c.append(el("p","mu","١٠ أسئلة اختيار من متعدد · ٥ دقايق · محاولة واحدة · الإجابة الصح تظهر بعد التسليم."));
+  c.append(el("p","mu","الامتحان متاح ٣٠/١٢ من ٩:٠٠ الصبح لـ ١٠:٠٠ بالليل بتوقيت القاهرة."));
+  if(notYet()){
+    c.append(el("p","err","الامتحان لسه مفتحش. بيفتح ٩:٠٠ الصبح بتوقيت القاهرة يوم ٣٠/١٢."));
+    if(prev) c.append(el("p","mu","نتيجتك المحفوظة على الجهاز: " + prev.score + " من " + prev.n));
+    const rf = el("button","","حدّث الصفحة"); rf.style.width = "100%";
+    rf.onclick = () => location.reload();
+    c.append(rf);
+    app.append(c); return;
+  }
+  if(closed()){
+    c.append(el("p","err","الامتحان قفل. ميعاد القفل كان ١٠:٠٠ بالليل بتوقيت القاهرة."));
+    if(prev) c.append(el("p","mu","نتيجتك المحفوظة على الجهاز: " + prev.score + " من " + prev.n));
+    app.append(c); return;
+  }
+  if(prev){
+    c.append(el("p","mu","انت سلّمت الكويز ده على الجهاز ده قبل كده."));
+    const sc = el("div","score", prev.score + " / " + prev.n);
+    sc.dir = "ltr"; sc.style.unicodeBidi = "isolate";
+    c.append(sc);
+    const b = el("button","g","اعرف إجابتك"); b.style.width = "100%";
+    b.onclick = () => { st.name = prev.name || ""; st.code = prev.code || ""; st.ans = prev.ans || []; st.score = prev.score; st.done = true; st.why = prev.why || "done"; paintResult(); };
+    c.append(b);
+    const again = el("button","","لو ده جهاز مش جهازك، ابدأ من الأول");
+    again.style.cssText = "width:100%;margin-top:8px";
+    again.onclick = () => { clearStore(); paintStart(); };
+    c.append(again);
+    app.append(c); return;
+  }
+  const nm = el("input"); nm.type = "text"; nm.autocomplete = "off"; nm.maxLength = 40; nm.placeholder = "اسمك";
+  const cd = el("input"); cd.type = "tel"; cd.inputMode = "numeric"; cd.dir = "ltr"; cd.autocomplete = "off"; cd.placeholder = "رقمك";
+  const er = el("div","err","");
+  const go = el("button","g","ابدأ الامتحان"); go.style.width = "100%"; go.disabled = true;
+  const check = () => {
+    const v = String(nm.value || "").trim();
+    const code = String(cd.value || "").replace(/\D/g, "");
+    st.name = v; st.code = code;
+    if(!code){ er.textContent = ""; }
+    else if(code.length < 6){ er.textContent = "الرقم ٦ أرقام على الأقل"; }
+    else { er.textContent = ""; }
+    go.disabled = !(v.length >= 3 && code.length >= 6);
+  };
+  nm.addEventListener("input", check); cd.addEventListener("input", check);
+  go.onclick = () => { if(go.disabled) return; start(); };
+  c.append(el("div","mu","اسمك"), nm, el("div","mu","رقمك"), cd, er, go);
+  c.append(el("p","mu","بالضغط على ابدأ الساعة بتبدأ. لو خرجت من الصفحة الامتحان بيتسلم لوحده."));
+  app.append(c);
+}
+
+/* ===== الامتحان ===== */
+let tick = null, leaveT = null;
+function start(){
+  st.i = 0; st.ans = QS.map(() => -1); st.started = now(); st.done = false;
+  paintQ();
+  tick = setInterval(() => {
+    const left = Math.min(st.started + TOTAL_MIN * 60000, CLOSE) - now();
+    const t = document.getElementById("tmr");
+    if(t){ t.textContent = fmt(left / 1000); if(left <= 120000) t.className = "low"; }
+    if(left <= 0) submit(now() >= CLOSE ? "close" : "time");
+  }, 500);
+  document.addEventListener("visibilitychange", onHide);
+  window.addEventListener("pagehide", onPage);
+}
+function onHide(){ if(document.hidden && !st.done){ leaveT = setTimeout(() => { leaveT = null; if(!st.done) submit("leave"); }, GRACE * 1000); } else if(!document.hidden && leaveT){ clearTimeout(leaveT); leaveT = null; } }
+function onPage(){ if(!st.done) submit("leave"); }
+function paintQ(){
+  app.innerHTML = "";
+  const left = Math.min(st.started + TOTAL_MIN * 60000, CLOSE) - now();
+  const bar = el("div","timer");
+  const tm = el("b","", fmt(left / 1000)); tm.id = "tmr";
+  bar.append(el("span","mu","الوقت"), tm);
+  app.append(bar);
+  const c = el("div","c");
+  const q = QS[st.i];
+  c.append(el("div","qn","سؤال " + (st.i + 1) + " من " + QS.length));
+  c.append(el("div","qt", q.q));
+  const letters = ["أ","ب","ج","د"];
+  q.o.forEach((o, k) => {
+    const d = el("div","opt" + (st.ans[st.i] === k ? " on" : ""));
+    d.append(el("div","k", letters[k]), el("div","", o));
+    d.onclick = () => { st.ans[st.i] = k; paintQ(); };
+    c.append(d);
+  });
+  const r = el("div","row"); r.style.marginTop = "12px";
+  if(st.i > 0){ const p = el("button","","السابق"); p.onclick = () => { st.i--; paintQ(); }; r.append(p); }
+  if(st.i < QS.length - 1){ const n2 = el("button","g","التالي"); n2.onclick = () => { st.i++; paintQ(); }; r.append(n2); }
+  else { const f = el("button","g","سلّم الامتحان"); f.onclick = () => { if(st.ans.includes(-1) && !confirm("فيه أسئلة ما جاوبتهاش، تسلّم؟")) return; submit("done"); }; r.append(f); }
+  c.append(r);
+  app.append(c);
+}
+
+/* ===== النتيجة ===== */
+function paintResult(){
+  if(tick){ clearInterval(tick); tick = null; }
+  try { document.removeEventListener("visibilitychange", onHide); window.removeEventListener("pagehide", onPage); } catch(e){}
+  app.innerHTML = "";
+  const c = el("div","c");
+  c.append(el("h2","","نتيجتك"));
+  const sc2 = el("div","score", st.score + " / " + QS.length);
+  sc2.dir = "ltr"; sc2.style.unicodeBidi = "isolate";
+  c.append(sc2);
+  c.append(el("p","mu","الدرجة الكلية: " + QS.length + " · المحاولة اتسجلت."));
+  const why = st.why === "time" ? "خلص الوقت والامتحان اتسلم لوحده." : st.why === "close" ? "وصل ميعاد القفل والامتحان اتسلم لوحده." : st.why === "leave" ? "خرجت من الصفحة والامتحان اتسلم لوحده." : "";
+  if(why) c.append(el("p","mu", why));
+  c.append(el("p","mu","اسمك: " + st.name + " · رقمك: " + st.code));
+  const rev = el("button","g","اعرف إجابتك"); rev.style.width = "100%";
+  rev.onclick = () => { rev.remove(); QS.forEach((q, k) => {
+    const d = el("div","rev");
+    d.append(el("div","qn","سؤال " + (k + 1)));
+    d.append(el("div","", q.q));
+    const mine = st.ans[k];
+    d.append(el("div","" + (mine === q.a ? "ok" : "no"), "إجابتك: " + (mine < 0 ? "ما جاوبتش" : q.o[mine])));
+    d.append(el("div","ok","الصح: " + q.o[q.a]));
+    c.append(d);
+  }); };
+  c.append(rev);
+  app.append(c);
+}
+
+/* البداية */
+paintStart();
+setInterval(() => { if(!st.done && shut() && tick) submit("close"); }, 2000);
+</script>
+</body>
+</html>
